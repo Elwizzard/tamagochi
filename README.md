@@ -14,15 +14,3 @@ APK nativo para Android (HyperOS) hecho en Kotlin puro, sin librerías externas,
 9. **Consola Retro (3×2)** — carcasa **LCD Verde Clásico** o **Neo-Retro OLED** con racha diaria, botón **Mimar** y **Abrir**.
 10. **Atajos Rápidos (4×1)** — mascota animada + accesos directos a **Chat**, **Voz/Live** y **Web**.
 
-## Actualizar tu repositorio y compilar el APK
-
-1. Borra los archivos anteriores de tu carpeta local (manteniendo la carpeta oculta `.git`) y pega todo el contenido de este ZIP.
-2. Sube los cambios con Git:
-   ```bash
-   git add -A
-   git commit -m "Tamagotchi AI v3.0 Edicion Completa"
-   git push
-   ```
-3. Entra a **Actions** en GitHub y espera ~2 minutos a que termine **Compilar APK Tamagotchi AI v3**.
-4. Descarga el APK desde **Artifacts** (`TamagotchiAI-v3-APK`) o desde **Releases** (`latest`).
-5. Si ya tenías instalada una versión compilada por Actions, desinstálala primero antes de instalar `TamagotchiAI-v3.apk`.
