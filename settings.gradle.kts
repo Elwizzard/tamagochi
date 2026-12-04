@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TamagotchiNaranjaWidget"
+rootProject.name = "TamagotchiAIWidgets"
 include(":app")

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Permite listar y abrir tus apps instaladas sin permisos invasivos -->
+    <!-- Permite listar y abrir tus apps instaladas sin permisos invasivos ni internet -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -35,16 +35,43 @@
             </intent-filter>
         </activity>
 
+        <!-- Widget 1: Tamagotchi Claude (Naranja) -->
         <receiver
             android:name=".TamagotchiWidgetProvider"
             android:exported="true"
-            android:label="@string/widget_name">
+            android:label="@string/widget_claude_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/tamagotchi_widget_info" />
+                android:resource="@xml/widget_info_claude" />
+        </receiver>
+
+        <!-- Widget 2: Tamagotchi ChatGPT (Verde) -->
+        <receiver
+            android:name=".ChatGptWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_chatgpt_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_chatgpt" />
+        </receiver>
+
+        <!-- Widget 3: Tamagotchi Gemini (Estrella Azul-Violeta) -->
+        <receiver
+            android:name=".GeminiWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_gemini_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_gemini" />
         </receiver>
 
     </application>

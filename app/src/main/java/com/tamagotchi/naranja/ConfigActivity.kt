@@ -27,6 +27,7 @@ class ConfigActivity : Activity() {
     )
 
     private var appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+    private var mascot = MascotType.CLAUDE
     private val allApps = mutableListOf<AppEntry>()
     private val filteredApps = mutableListOf<AppEntry>()
     private lateinit var adapter: AppListAdapter
@@ -46,7 +47,14 @@ class ConfigActivity : Activity() {
             return
         }
 
+        mascot = MascotType.fromWidgetId(this, appWidgetId)
+
         setContentView(R.layout.activity_config)
+
+        findViewById<ImageView>(R.id.config_mascot_icon).setImageResource(mascot.previewResId)
+        findViewById<TextView>(R.id.config_title_text).text = "Tamagotchi ${mascot.displayName}"
+        findViewById<TextView>(R.id.config_subtitle_text).text =
+            "Elige la app que abrirá al tocar tu Tamagotchi ${mascot.displayName}"
 
         val searchInput = findViewById<EditText>(R.id.search_input)
         val loadingText = findViewById<TextView>(R.id.loading_text)
@@ -60,7 +68,7 @@ class ConfigActivity : Activity() {
             WidgetPrefs.saveTarget(this, appWidgetId, selected.packageName, selected.label)
 
             val appWidgetManager = AppWidgetManager.getInstance(this)
-            TamagotchiWidgetProvider.updateAppWidget(this, appWidgetManager, appWidgetId)
+            BaseTamagotchiProvider.updateWidget(this, appWidgetManager, appWidgetId, mascot.layoutResId)
 
             val resultValue = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
             setResult(RESULT_OK, resultValue)

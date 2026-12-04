@@ -1,4 +1,4 @@
-name: Compilar APK Tamagotchi
+name: Compilar APK Tamagotchi AI
 
 on:
   push:
@@ -33,5 +33,5 @@ jobs:
       - name: Subir APK listo para instalar
         uses: actions/upload-artifact@v4
         with:
-          name: TamagotchiNaranja-APK
+          name: TamagotchiAI-APK
           path: app/build/outputs/apk/debug/app-debug.apk

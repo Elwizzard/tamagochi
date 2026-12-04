@@ -12,7 +12,12 @@ import android.widget.TextView
 
 class MainActivity : Activity() {
 
-    private var activeIds: IntArray = intArrayOf()
+    private data class ActiveWidgetItem(
+        val widgetId: Int,
+        val displayLine: String
+    )
+
+    private val activeItems = mutableListOf<ActiveWidgetItem>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -20,9 +25,9 @@ class MainActivity : Activity() {
 
         val listView = findViewById<ListView>(R.id.widgets_list)
         listView.setOnItemClickListener { _, _, position, _ ->
-            if (position in activeIds.indices) {
+            if (position in activeItems.indices) {
                 val intent = Intent(this, ConfigActivity::class.java).apply {
-                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, activeIds[position])
+                    putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, activeItems[position].widgetId)
                 }
                 startActivity(intent)
             }
@@ -36,28 +41,36 @@ class MainActivity : Activity() {
 
     private fun refreshWidgetsList() {
         val manager = AppWidgetManager.getInstance(this)
-        val provider = ComponentName(this, TamagotchiWidgetProvider::class.java)
-        activeIds = manager.getAppWidgetIds(provider)
+        activeItems.clear()
+
+        for (mascot in MascotType.entries) {
+            val provider = ComponentName(this, mascot.providerClass)
+            val ids = manager.getAppWidgetIds(provider)
+            ids.forEachIndexed { index, widgetId ->
+                val appName = WidgetPrefs.getTargetLabel(this, widgetId) ?: "Sin app asignada"
+                activeItems.add(
+                    ActiveWidgetItem(
+                        widgetId = widgetId,
+                        displayLine = "${mascot.displayName} #${index + 1}  →  $appName"
+                    )
+                )
+            }
+        }
 
         val emptyText = findViewById<TextView>(R.id.empty_widgets_text)
         val listView = findViewById<ListView>(R.id.widgets_list)
 
-        if (activeIds.isEmpty()) {
+        if (activeItems.isEmpty()) {
             emptyText.visibility = View.VISIBLE
             listView.adapter = null
             return
         }
 
         emptyText.visibility = View.GONE
-        val labels = activeIds.mapIndexed { index, widgetId ->
-            val appName = WidgetPrefs.getTargetLabel(this, widgetId) ?: "Sin app asignada"
-            "Tamagotchi #${index + 1}  →  $appName"
-        }
-
         listView.adapter = ArrayAdapter(
             this,
             android.R.layout.simple_list_item_1,
-            labels
+            activeItems.map { it.displayLine }
         )
     }
 }

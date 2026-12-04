@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tamagotchi Naranja</string>
-    <string name="widget_name">Tamagotchi Animado</string>
+    <string name="app_name">Tamagotchi AI</string>
+    <string name="widget_claude_name">Tamagotchi Claude</string>
+    <string name="widget_chatgpt_name">Tamagotchi ChatGPT</string>
+    <string name="widget_gemini_name">Tamagotchi Gemini</string>
     <string name="widget_desc">Mascota animada que abre tu app favorita</string>
     <string name="config_title">Elige la app a abrir</string>
-    <string name="config_subtitle">Al tocar el monito naranja se abrirá esta app</string>
-    <string name="search_hint">Buscar app (ej. Claude, WhatsApp...)</string>
-    <string name="main_subtitle">Tu widget animado sin apps de terceros, sin anuncios y sin permisos raros.</string>
-    <string name="main_steps">1. Mantén presionado tu escritorio y entra a Widgets.\n2. Busca \"Tamagotchi Animado\" y arrástralo.\n3. Elige la app que abrirá al tocarlo.\n4. En HyperOS deja esta app en \"Sin restricciones\" de batería.</string>
+    <string name="config_subtitle">Al tocar tu Tamagotchi se abrirá esta app</string>
+    <string name="search_hint">Buscar app (ej. Claude, ChatGPT, Gemini...)</string>
+    <string name="main_subtitle">3 mascotas animadas (Claude, ChatGPT y Gemini) en un solo APK limpio, sin anuncios y sin internet.</string>
+    <string name="main_steps">1. Mantén presionado tu escritorio y entra a Widgets.\n2. Busca \"Tamagotchi AI\" y elige Claude, ChatGPT o Gemini.\n3. Al soltarlo, selecciona la app que abrirá al tocarlo.\n4. En HyperOS deja esta app en \"Sin restricciones\" de batería.</string>
     <string name="active_widgets_title">Widgets activos (toca uno para cambiar su app)</string>
     <string name="no_widgets_yet">Aún no has agregado ningún widget en tu pantalla de inicio.</string>
     <string name="loading_apps">Cargando apps instaladas...</string>

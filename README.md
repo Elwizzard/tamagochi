@@ -1,31 +1,20 @@
-# Tamagotchi Naranja — Widget Animado para Android (HyperOS)
+# Tamagotchi AI — Pack 3 en 1 (Claude, ChatGPT y Gemini)
 
-Widget nativo de Android usando `ViewFlipper` (sin servicios pesados, sin anuncios, sin internet y sin apps de terceros).
+Widgets animados nativos de Android usando `ViewFlipper` (sin servicios en segundo plano, sin anuncios, sin permiso de internet y con consumo mínimo de batería).
 
-## Cómo compilar el APK en 2 minutos sin instalar Android Studio (GitHub Actions)
+## Incluye 3 widgets independientes en el mismo APK
+- **Tamagotchi Claude** (naranja pixel art + corazón)
+- **Tamagotchi ChatGPT** (verde esmeralda pixel art + burbuja de chat `...`)
+- **Tamagotchi Gemini** (estrella pixel art azul-violeta + destellos)
 
-1. Crea un repositorio nuevo (puede ser **privado**) en https://github.com/new
-2. Descomprime este ZIP y sube el contenido usando Git:
+## Cómo actualizar tu repo de GitHub y compilar el nuevo APK
+
+1. Borra los archivos viejos de tu carpeta local (dejando la carpeta oculta `.git`) y pega el contenido de este ZIP.
+2. En Git Bash, sube la actualización:
    ```bash
-   git init
-   git add .
-   git commit -m "Tamagotchi widget"
-   git branch -M main
-   git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
-   git push -u origin main
+   git add -A
+   git commit -m "Pack 3 en 1: Claude, ChatGPT y Gemini"
+   git push
    ```
-3. Entra a la pestaña **Actions** en GitHub y espera ~1 a 2 minutos a que termine **Compilar APK Tamagotchi**.
-4. Abre la ejecución terminada y en **Artifacts** descarga **TamagotchiNaranja-APK**.
-5. Descomprime el archivo para sacar `app-debug.apk`, pásalo a tu POCO F8 Ultra e instálalo.
-
-## Cómo compilar en tu PC (Android Studio)
-
-1. Abre esta carpeta con Android Studio.
-2. Espera a que sincronice Gradle.
-3. Ve a **Build → Build Bundle(s) / APK(s) → Build APK(s)**.
-
-## Ajuste recomendado en HyperOS (POCO F8 Ultra)
-
-Mantén presionado el ícono de **Tamagotchi Naranja** → **Información de la aplicación**:
-- Activa **Inicio automático**.
-- En **Ahorro de batería**, elige **Sin restricciones**.
+3. Entra a la pestaña **Actions** en GitHub y descarga el nuevo artifact **`TamagotchiAI-APK`**.
+4. Si ya tenías instalado el APK anterior compilado desde Actions, desinstálalo primero en tu POCO F8 Ultra e instala el nuevo `app-debug.apk` (Android pide esto porque GitHub Actions genera una firma debug nueva en cada compilación).

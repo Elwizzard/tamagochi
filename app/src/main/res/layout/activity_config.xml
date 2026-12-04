@@ -15,11 +15,12 @@
         android:paddingBottom="12dp">
 
         <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:id="@+id/config_mascot_icon"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
-            android:src="@drawable/widget_preview" />
+            android:src="@drawable/preview_claude" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -29,6 +30,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/config_title_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/config_title"
@@ -37,6 +39,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/config_subtitle_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/config_subtitle"
