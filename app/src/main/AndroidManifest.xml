@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lista y abre tus apps instaladas sin permisos invasivos ni acceso a internet -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ConfigActivity"
+            android:exported="true"
+            android:label="@string/config_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- 1. Tamagotchi Claude (2x2) -->
+        <receiver
+            android:name=".TamagotchiWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_claude_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_claude" />
+        </receiver>
+
+        <!-- 2. Tamagotchi ChatGPT (2x2) -->
+        <receiver
+            android:name=".ChatGptWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_chatgpt_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_chatgpt" />
+        </receiver>
+
+        <!-- 3. Tamagotchi Gemini (2x2) -->
+        <receiver
+            android:name=".GeminiWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_gemini_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_gemini" />
+        </receiver>
+
+        <!-- 4. 1A Dock 3 en 1 (4x1) -->
+        <receiver
+            android:name=".DockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_dock_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_dock" />
+        </receiver>
+
+        <!-- 5. 1B Reloj con Mascota (4x2) -->
+        <receiver
+            android:name=".ClockWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_clock_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_clock" />
+        </receiver>
+
+        <!-- 6. 1C Rotativo (2x2) -->
+        <receiver
+            android:name=".RotatorWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_rotator_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.tamagotchi.naranja.ACTION_SWAP_MASCOT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_rotator" />
+        </receiver>
+
+        <!-- 7. 2A Tamagotchi de Bateria (2x2) -->
+        <receiver
+            android:name=".BatteryWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_battery_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.tamagotchi.naranja.ACTION_REFRESH_BATTERY" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_battery" />
+        </receiver>
+
+        <!-- 8. 2C Modo Chamba / Coding (4x2) -->
+        <receiver
+            android:name=".CodingWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_coding_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_coding" />
+        </receiver>
+
+        <!-- 9. 3A Consola Retro con Botones (3x2) -->
+        <receiver
+            android:name=".ConsoleWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_console_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.tamagotchi.naranja.ACTION_PET_CONSOLE" />
+                <action android:name="com.tamagotchi.naranja.ACTION_CALM_CONSOLE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_console" />
+        </receiver>
+
+        <!-- 10. 3B Atajos Rapidos (4x1) -->
+        <receiver
+            android:name=".ShortcutsWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_shortcuts_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info_shortcuts" />
+        </receiver>
+
+    </application>
+
+</manifest>

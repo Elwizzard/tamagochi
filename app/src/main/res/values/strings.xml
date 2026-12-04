@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tamagotchi AI</string>
+    <string name="widget_claude_name">1. Tamagotchi Claude</string>
+    <string name="widget_chatgpt_name">2. Tamagotchi ChatGPT</string>
+    <string name="widget_gemini_name">3. Tamagotchi Gemini</string>
+    <string name="widget_dock_name">4. Dock 3 en 1 (4×1)</string>
+    <string name="widget_clock_name">5. Reloj con Mascota (4×2)</string>
+    <string name="widget_rotator_name">6. Rotativo (2×2)</string>
+    <string name="widget_battery_name">7. Tamagotchi Batería</string>
+    <string name="widget_coding_name">8. Modo Chamba / Coding</string>
+    <string name="widget_console_name">9. Consola Retro (LCD / OLED)</string>
+    <string name="widget_shortcuts_name">10. Atajos Rápidos (4×1)</string>
+    <string name="widget_desc">Mascota animada interactiva</string>
+    <string name="config_title">Configurar Widget</string>
+    <string name="search_hint">Buscar app instalada...</string>
+    <string name="main_subtitle">Edición Completa v3.0 · 10 widgets animados para Claude, ChatGPT y Gemini sin anuncios ni internet.</string>
+    <string name="main_steps">1. Mantén presionado tu escritorio y entra a Widgets.\n2. Busca \"Tamagotchi AI\" y elige cualquiera de los 10 widgets.\n3. Personaliza skin, velocidad, modo y app a abrir.\n4. En HyperOS deja esta app en \"Sin restricciones\" de batería.</string>
+    <string name="active_widgets_title">Widgets activos (toca uno para editarlo)</string>
+    <string name="no_widgets_yet">Aún no has colocado ningún widget en tu escritorio.</string>
+    <string name="loading_apps">Cargando apps instaladas...</string>
+</resources>
