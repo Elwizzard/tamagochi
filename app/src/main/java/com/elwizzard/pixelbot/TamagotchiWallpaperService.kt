@@ -21,19 +21,19 @@ class TamagotchiWallpaperService : WallpaperService() {
 
     override fun onCreateEngine(): Engine = TamagotchiEngine()
 
-    private inner class TamagotchiEngine : Engine() {
+    private data class PetWalker(
+        val mascot: MascotType,
+        var x: Float,
+        var y: Float,
+        var vx: Float,
+        var vy: Float = 0f,
+        var hopFrames: Int = 0,
+        var greetCooldown: Int = 0,
+        var animPhase: Int = 0,
+        var frames: List<Bitmap> = emptyList()
+    )
 
-        private data class PetWalker(
-            val mascot: MascotType,
-            var x: Float,
-            var y: Float,
-            var vx: Float,
-            var vy: Float = 0f,
-            var hopFrames: Int = 0,
-            var greetCooldown: Int = 0,
-            var animPhase: Int = 0,
-            var frames: List<Bitmap> = emptyList()
-        )
+    private inner class TamagotchiEngine : Engine() {
 
         private val handler = Handler(Looper.getMainLooper())
         private var visible = false

@@ -116,6 +116,10 @@ class ArcadeGameActivity : Activity() {
     // =========================================================================
     // UNIFIED 60 FPS CANVAS VIEW FOR ALL 5 ARCADE GAMES
     // =========================================================================
+    private data class RunnerObj(var x: Float, var y: Float, var w: Float, var h: Float, val kind: Int, var collected: Boolean = false)
+    private data class DropItem(var x: Float, var y: Float, var vy: Float, val kind: Int)
+    private data class PipePair(var x: Float, val gapY: Float, var scored: Boolean = false)
+
     private inner class ArcadeStageView(context: Context, val game: ArcadeGameType) : View(context) {
 
         private val handler = Handler(Looper.getMainLooper())
@@ -151,7 +155,6 @@ class ArcadeGameActivity : Activity() {
         private var isNewRecord = false
 
         // --- 1. BUG RUNNER STATE ---
-        private data class RunnerObj(var x: Float, var y: Float, var w: Float, var h: Float, val kind: Int, var collected: Boolean = false) // 0=bug, 1=404, 2=coin
         private var runY = 0f
         private var runVy = 0f
         private var runDist = 0f
@@ -159,14 +162,12 @@ class ArcadeGameActivity : Activity() {
         private val runObjs = mutableListOf<RunnerObj>()
 
         // --- 2. RAM RAIN STATE ---
-        private data class DropItem(var x: Float, var y: Float, var vy: Float, val kind: Int) // 0=coffee,1=taco,2=ram,3=virus
         private var rainPlayerX = 0.5f
         private var rainLives = 3
         private var rainSpawnTimer = 0f
         private val drops = mutableListOf<DropItem>()
 
         // --- 3. FLAPPY PET STATE ---
-        private data class PipePair(var x: Float, val gapY: Float, var scored: Boolean = false)
         private var flapY = 0.45f
         private var flapVy = 0f
         private var flapSpawnTimer = 0f

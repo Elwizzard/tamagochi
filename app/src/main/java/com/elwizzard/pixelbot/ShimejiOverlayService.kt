@@ -28,7 +28,7 @@ class ShimejiOverlayService : Service() {
 
     private var windowManager: WindowManager? = null
     private var petView: ShimejiView? = null
-    private var layoutParams: WindowManager.LayoutParams? = null
+    private var overlayParams: WindowManager.LayoutParams? = null
     private val handler = Handler(Looper.getMainLooper())
 
     private var frames: List<Bitmap> = emptyList()
@@ -125,7 +125,7 @@ class ShimejiOverlayService : Service() {
             x = posX.toInt()
             y = posY.toInt()
         }
-        layoutParams = params
+        overlayParams = params
         windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
         val view = ShimejiView(this)
@@ -158,7 +158,7 @@ class ShimejiOverlayService : Service() {
         }
         if (hopTicks > 0) hopTicks--
 
-        layoutParams?.let { lp ->
+        overlayParams?.let { lp ->
             lp.x = posX.toInt()
             lp.y = posY.toInt()
             try {
@@ -210,7 +210,7 @@ class ShimejiOverlayService : Service() {
                     if (abs(dx) > 10f || abs(dy) > 10f) moved = true
                     posX = (startX + dx).coerceIn(0f, (screenW - petSizePx).toFloat())
                     posY = (startY + dy).coerceIn(40f, (screenH - petSizePx).toFloat())
-                    layoutParams?.let { lp ->
+                    overlayParams?.let { lp ->
                         lp.x = posX.toInt()
                         lp.y = posY.toInt()
                         try { windowManager?.updateViewLayout(this, lp) } catch (_: Exception) { }
