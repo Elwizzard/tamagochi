@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PixelBot</string>
+    <string name="wallpaper_name">PixelBot Interactivo</string>
+    <string name="wallpaper_desc">Tus mascotas pixel art caminan libres por tu escritorio y brincan donde toques.</string>
+    <string name="tile_label">PixelBot</string>
+    <string name="widget_claude_name">1. Mascota Coralín</string>
+    <string name="widget_chatgpt_name">2. Mascota Mentabot</string>
+    <string name="widget_gemini_name">3. Mascota Nova</string>
+    <string name="widget_extra_ai_name">4. Más Mascotas / Tu Foto</string>
+    <string name="widget_dock_name">5. Barra 3 en 1 (4×1)</string>
+    <string name="widget_clock_name">6. Reloj con Mascota (4×2)</string>
+    <string name="widget_rotator_name">7. Rotativo (2×2)</string>
+    <string name="widget_battery_name">8. Monitor de Batería</string>
+    <string name="widget_coding_name">9. Modo Programador</string>
+    <string name="widget_console_name">10. Consola Retro + PPT (3×3)</string>
+    <string name="widget_shortcuts_name">11. Atajos Rápidos (4×1)</string>
+    <string name="widget_note_name">12. Nota Rápida (4×2)</string>
+    <string name="widget_pomodoro_name">13. Temporizador Enfoque (4×2)</string>
+    <string name="widget_countdown_name">14. Cuenta Regresiva (4×2)</string>
+    <string name="widget_ttt_name">15. Juego: Gato 3×3</string>
+    <string name="widget_lookguess_name">16. Juego: Adivina el Lado</string>
+    <string name="widget_whacbug_name">17. Juego: ¡Atrapa el Bug!</string>
+    <string name="widget_desc">Mascota animada interactiva</string>
+    <string name="config_title">Configurar Widget</string>
+    <string name="search_hint">Buscar app instalada...</string>
+    <string name="main_subtitle">v5.1 · 17 widgets animados (3 jugables), Sala Arcade 60 FPS, 7 personajes originales + creador desde galería y 100 % offline.</string>
+    <string name="active_widgets_title">Widgets activos (toca uno para editarlo)</string>
+    <string name="no_widgets_yet">Aún no has colocado ningún widget en tu escritorio.</string>
+    <string name="loading_apps">Cargando apps instaladas...</string>
+</resources>

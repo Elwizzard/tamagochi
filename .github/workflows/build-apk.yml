@@ -1,0 +1,70 @@
+name: Compilar PixelBot v5.1 (AAB Play Store + APK)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Aceptar licencias Android SDK
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
+      - name: Compilar AAB (Play Store) y APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Compilando Release firmado (.aab para Google Play + .apk)..."
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$PWD/release-keystore.jks"
+            export KEYSTORE_PATH="$PWD/release-keystore.jks"
+            gradle bundleRelease assembleRelease
+            cp app/build/outputs/bundle/release/app-release.aab PixelBot-v5.1-PlayStore.aab
+            cp app/build/outputs/apk/release/app-release.apk PixelBot-v5.1.apk
+          else
+            echo "Sin Secrets de firma: compilando Debug (.apk y .aab de prueba)..."
+            gradle bundleDebug assembleDebug
+            cp app/build/outputs/bundle/debug/app-debug.aab PixelBot-v5.1-debug.aab
+            cp app/build/outputs/apk/debug/app-debug.apk PixelBot-v5.1.apk
+          fi
+
+      - name: Subir paquetes (AAB + APK) como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PixelBot-v5.1-Paquetes
+          path: |
+            PixelBot-v5.1*.aab
+            PixelBot-v5.1.apk
+
+      - name: Publicar en Releases (latest)
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: PixelBot v5.1 (Play Store Ready)
+          files: |
+            PixelBot-v5.1*.aab
+            PixelBot-v5.1.apk

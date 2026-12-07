@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature
+        android:name="android.software.live_wallpaper"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ConfigActivity"
+            android:exported="true"
+            android:label="@string/config_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".WardrobeActivity"
+            android:exported="false"
+            android:label="Evolución y Accesorios" />
+
+        <activity
+            android:name=".CustomPetActivity"
+            android:exported="false"
+            android:label="Creador de Mascota" />
+
+        <activity
+            android:name=".ArcadeHubActivity"
+            android:exported="false"
+            android:label="Sala Arcade" />
+
+        <activity
+            android:name=".ArcadeGameActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:label="PixelBot Arcade" />
+
+        <!-- LIVE WALLPAPER -->
+        <service
+            android:name=".TamagotchiWallpaperService"
+            android:exported="true"
+            android:label="@string/wallpaper_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/tamagotchi_wallpaper" />
+        </service>
+
+        <!-- MASCOTA FLOTANTE OVERLAY -->
+        <service
+            android:name=".ShimejiOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating interactive pixel-art pet overlay explicitly enabled by user" />
+        </service>
+
+        <!-- QUICK SETTINGS TILE -->
+        <service
+            android:name=".TamagotchiTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_tamagotchi"
+            android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- 1-14 WIDGETS -->
+        <receiver android:name=".TamagotchiWidgetProvider" android:exported="true" android:label="@string/widget_claude_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_claude" />
+        </receiver>
+
+        <receiver android:name=".ChatGptWidgetProvider" android:exported="true" android:label="@string/widget_chatgpt_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_chatgpt" />
+        </receiver>
+
+        <receiver android:name=".GeminiWidgetProvider" android:exported="true" android:label="@string/widget_gemini_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_gemini" />
+        </receiver>
+
+        <receiver android:name=".ExtraAiWidgetProvider" android:exported="true" android:label="@string/widget_extra_ai_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_extra_ai" />
+        </receiver>
+
+        <receiver android:name=".DockWidgetProvider" android:exported="true" android:label="@string/widget_dock_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_dock" />
+        </receiver>
+
+        <receiver android:name=".ClockWidgetProvider" android:exported="true" android:label="@string/widget_clock_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_clock" />
+        </receiver>
+
+        <receiver android:name=".RotatorWidgetProvider" android:exported="true" android:label="@string/widget_rotator_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_SWAP_MASCOT" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_rotator" />
+        </receiver>
+
+        <receiver android:name=".BatteryWidgetProvider" android:exported="true" android:label="@string/widget_battery_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_REFRESH_BATTERY" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_battery" />
+        </receiver>
+
+        <receiver android:name=".CodingWidgetProvider" android:exported="true" android:label="@string/widget_coding_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_coding" />
+        </receiver>
+
+        <receiver android:name=".ConsoleWidgetProvider" android:exported="true" android:label="@string/widget_console_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_PET_CONSOLE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_FEED_CONSOLE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_RPS_CONSOLE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_CALM_CONSOLE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_console" />
+        </receiver>
+
+        <receiver android:name=".ShortcutsWidgetProvider" android:exported="true" android:label="@string/widget_shortcuts_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_shortcuts" />
+        </receiver>
+
+        <receiver android:name=".NoteWidgetProvider" android:exported="true" android:label="@string/widget_note_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_NEXT_QUOTE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_note" />
+        </receiver>
+
+        <receiver android:name=".PomodoroWidgetProvider" android:exported="true" android:label="@string/widget_pomodoro_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_POMO_TOGGLE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_POMO_RESET" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_POMO_SWITCH" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_POMO_DONE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_pomodoro" />
+        </receiver>
+
+        <receiver android:name=".CountdownWidgetProvider" android:exported="true" android:label="@string/widget_countdown_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_countdown" />
+        </receiver>
+
+        <!-- 15. WIDGET JUGABLE: GATO (TIC-TAC-TOE 3x3) -->
+        <receiver android:name=".TicTacToeWidgetProvider" android:exported="true" android:label="@string/widget_ttt_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_TTT_MOVE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_TTT_RESET" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_tictactoe" />
+        </receiver>
+
+        <!-- 16. WIDGET JUGABLE: ADIVINA EL LADO (TAMAGOTCHI 90s) -->
+        <receiver android:name=".LookGuessWidgetProvider" android:exported="true" android:label="@string/widget_lookguess_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_LG_GUESS" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_LG_RESET" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_lookguess" />
+        </receiver>
+
+        <!-- 17. WIDGET JUGABLE: ¡ATRAPA EL BUG! (WHAC-A-MOLE 3x2) -->
+        <receiver android:name=".WhacBugWidgetProvider" android:exported="true" android:label="@string/widget_whacbug_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_BUG_TAP" />
+                <action android:name="com.elwizzard.pixelbot.ACTION_BUG_RESET" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_whacbug" />
+        </receiver>
+
+    </application>
+
+</manifest>

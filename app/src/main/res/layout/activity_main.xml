@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121216"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Hero Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView android:layout_width="50dp" android:layout_height="50dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/preview_claude" />
+                <ImageView android:layout_width="50dp" android:layout_height="50dp" android:layout_marginStart="4dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/preview_chatgpt" />
+                <ImageView android:layout_width="50dp" android:layout_height="50dp" android:layout_marginStart="4dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/preview_gemini" />
+                <ImageView android:layout_width="50dp" android:layout_height="50dp" android:layout_marginStart="4dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/preview_deepseek" />
+                <ImageView android:layout_width="50dp" android:layout_height="50dp" android:layout_marginStart="4dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/preview_github" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="PixelBot v5.1"
+                android:textColor="#FFFFFF"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txt_xp_banner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Nivel 1 · 0 XP · Medallas: 0/5"
+                android:textColor="#FACC15"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="@string/main_subtitle"
+                android:textColor="#A0A0B4"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- BIG ARCADE BUTTON -->
+        <TextView
+            android:id="@+id/btn_open_arcade"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_btn_arcade"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="🎮 SALA ARCADE (5 juegos · 60 FPS)"
+            android:textColor="#181204"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Wardrobe & Custom Pet Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_open_wardrobe"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_selected"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="👑 Evolución y Ropa"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_open_custom_pet"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_btn_save"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="🎨 Crear Mascota"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Live Wallpaper & Shimeji Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fuera de los widgets (Fondo Animado, Flotante y Panel)"
+                android:textColor="#8A85FF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_live_wallpaper"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_blue"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="🌌 Fondo Animado"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_toggle_shimeji"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_btn_green"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="🐾 Mascota Flotante"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_cycle_shimeji_pet"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_idle"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Flotante: Coralín ↻"
+                    android:textColor="#D8DDF0"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_cycle_wp_scene"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_idle"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="Fondo: Espacio ↻"
+                    android:textColor="#D8DDF0"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_cycle_tile_mode"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_pill_idle"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="Panel de Control (Tile): Mimar rápido (+5 XP) ↻"
+                android:textColor="#FACC15"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Active Widgets -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:text="@string/active_widgets_title"
+            android:textColor="#DA7757"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/empty_widgets_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="14dp"
+            android:text="Mantén presionado tu escritorio → Widgets → PixelBot para elegir entre los 17 widgets (incluidos Gato 3×3, Adivina el Lado y ¡Atrapa el Bug!)."
+            android:textColor="#989CB2"
+            android:textSize="12.5sp" />
+
+        <LinearLayout
+            android:id="@+id/active_widgets_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </LinearLayout>
+</ScrollView>

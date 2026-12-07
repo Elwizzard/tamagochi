@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_shortcut_bar"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="6dp">
+
+    <FrameLayout
+        android:id="@+id/mascot_slot"
+        android:layout_width="54dp"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <TextView
+        android:id="@+id/btn_shortcut_chat"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_shortcut_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="💬 Chat"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btn_shortcut_voice"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_shortcut_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="🎙 Voz"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btn_shortcut_web"
+        android:layout_width="0dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="6dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_shortcut_pill"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="🌐 Web"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
